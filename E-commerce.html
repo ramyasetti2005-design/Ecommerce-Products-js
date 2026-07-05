@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Products</title>
+    <link rel="stylesheet" href="Ecommerce.css">
+</head>
+
+<body>
+     <h2>Products</h2>
+    <div id="products"></div>
+    <div id="cartItems"></div>
+    <div id="total">Total:$0</div>
+
+    <script>
+
+        const products = [
+            {
+                id: 1,
+                name: "smart phones",
+                price: 55000,
+                image: "assets/phones.avif"
+            },
+            {
+                id: 2,
+                name: "Laptops",
+                price: 98000,
+                image: "assets/laptop.jpg"
+            },
+            {
+                id: 3,
+                name: "Headphones",
+                price: 2500,
+                image: "assets/headphones.avif"
+            },
+            {
+                id: 4,
+                name: "Monitor",
+                price: 21400,
+                image: "assets/monitor.jpg"
+            },
+        ];
+         
+        let cart=[];
+
+        function displayProducts() {
+
+            const productContainer = document.getElementById("products");
+                
+            products.forEach(function(product) {
+
+                productContainer.innerHTML += `
+                    <div class="cart">
+                        <h2>${product.name}</h2>
+                        <img src="${product.image}" width="150">
+                        <p>Price: ₹${product.price}</p>
+                        <button onclick ="addToCart(${product.id})">Add To Cart</button>
+                    </div>
+                `;
+            });
+        }
+
+        displayProducts();
+
+           function addToCart(...ids){
+
+            ids.forEach(function(id){
+
+            const product=products.find(function(item){
+
+            return item.id===id;
+            });
+                
+
+       cart.push(product);
+        });
+       showCart();
+
+        }
+
+
+        //showcart
+
+
+        function showCart()
+       {
+
+       const cartContainer=document.getElementById("cartItems");
+
+       cartContainer.innerHTML="";
+
+       //Rest operator
+
+       const [featuredItem,...otherItems]=cart;
+
+       let total=0;
+
+       //featured product
+
+       if(featuredItem){
+
+        total+=featuredItem.price;
+        
+        cartContainer.innerHTML+=`
+
+        <h2>Featured Product</h2>
+
+        <div class="cart featured">
+
+
+        <img src="${featuredItem.image}">
+
+        <h3>${featuredItem.name}</h3>
+
+        <p>${featuredItem.price}</p>
+
+        <button onclick="removeFromCart(0)">Remove</button>
+
+        </div>
+
+        `;
+
+       }
+       //remaining products
+       otherItems.forEach(function(item,index){
+
+       total += item.price;
+
+       cartContainer.innerHTML+=`
+
+       <div class="cart">
+
+        <img src="${item.image}">
+
+        <h3>${item.name}</h3>
+
+        <p>${item.price}</p>
+
+         <button onclick="removeFromCart(${index+1})">Remove</button>
+
+         </div>
+
+        `;
+
+       });
+
+       document.getElementById("total").innerText="Total:$"+total;
+    }
+
+    //Remove cart
+
+    function removeFromCart(index){
+
+        cart.splice(index,1);
+
+        showCart();
+    }
+   
+    </script>
+
+
+</body>
+</html>
